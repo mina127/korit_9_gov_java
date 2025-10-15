@@ -1,0 +1,29 @@
+package com.korit.study.ch14_2;
+
+public class TodoService {
+    TodoList todoList;
+
+    public TodoService(TodoList todoList) {
+        this.todoList = todoList;
+    }
+
+    @Override
+    public String toString() {
+        return "TodoService{" +
+                "todoList=" + todoList +
+                '}';
+    }
+    void register(TodoRegisterDto todoRegisterDto){
+        Todo todo = todoRegisterDto.toTodo();
+        todo.id = todoList.generatedTodoId();
+        todoList.add(todo);
+    }
+    void printAllByUser(User user){
+        Todo[] foundTodos = todoList.findAllByUserId(user.id);
+        for(Todo todo : foundTodos){
+            System.out.println(todo.toString());
+        }
+
+
+    }
+}
